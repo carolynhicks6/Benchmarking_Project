@@ -1,18 +1,17 @@
-IDS = ['1bzc', '1c5z']
+IDS = [line.strip() for line in open("subset_ids.txt")]
 
 rule all:
     input:
-        expand("sample_data/{id}/{id}_proteinH.pdb", id=IDS), 
-        expand("sample_data/{id}/{id}_protein.pqr", id=IDS),
-        expand("sample_data/{id}/{id}_protein.pdbqt", id=IDS),
-        expand("sample_data/{id}/{id}_ligand.pdbqt", id=IDS),
-        expand("sample_data/{id}/{id}_config.txt", id=IDS),
-        expand("sample_data/{id}/{id}_vina_out.pdbqt", id=IDS),
-        expand("sample_data/{id}/{id}_proteinH.mol2", id=IDS),
-        expand("sample_data/{id}/{id}_ligand_fixed.sdf", id=IDS),
-        expand("sample_data/{id}/{id}_protein.prm", id=IDS),
-        expand("sample_data/{id}/{id}_protein.as", id=IDS),
-        expand("sample_data/{id}/{id}_rdock_out.sd", id=IDS)
+        expand("vina/inputs/{id}/{id}_proteinH.pdb", id=IDS), 
+        expand("vina/inputs/{id}/{id}_protein.pqr", id=IDS),
+        expand("vina/inputs/{id}/{id}_protein.pdbqt", id=IDS),
+        expand("vina/inputs/{id}/{id}_ligand.pdbqt", id=IDS),
+        expand("vina/inputs/{id}/{id}_config.txt", id=IDS),
+        expand("vina/outputs/{id}_vina_out.pdbqt", id=IDS), 
+        expand("rdock/inputs/{id}/{id}_protein.prm", id=IDS),
+        expand("rdock/inputs/{id}/{id}_protein.as", id=IDS),
+        expand("rdock/inputs/{id}/{id}_ligand_fixed.sdf", id=IDS),
+        expand("rdock/outputs/{id}_rdock_out.sd", id=IDS)
 
 #remove unwanted water molecules, add heavy atoms and hydrogens where needed to new pdb file
 #pqr file contains additional info about atomic radii and atomic charges
@@ -20,10 +19,11 @@ rule fix_pdb:
     input:
         "sample_data/{id}/{id}_protein.pdb"
     output:
-        pdb = "sample_data/{id}/{id}_proteinH.pdb",
-        pqr = "sample_data/{id}/{id}_protein.pqr"
+        pdb = "vina/inputs/{id}/{id}_proteinH.pdb",
+        pqr = "vina/inputs/{id}/{id}_protein.pqr"
     shell:
         """
+        mkdir -p vina/inputs/{wildcards.id}/
         pdb2pqr --pdb-output={output.pdb} --pH=7.4 {input} {output.pqr} --whitespace
         """
 
@@ -32,9 +32,9 @@ rule fix_pdb:
 # -r retain hydrogens
 rule protein_pdbqt:
     input:
-        "sample_data/{id}/{id}_protein.pqr"
+        "vina/inputs/{id}/{id}_protein.pqr"
     output:
-        "sample_data/{id}/{id}_protein.pdbqt"
+        "vina/inputs/{id}/{id}_protein.pdbqt"
     shell:
         """
         obabel {input} -O {output} -xr -r
@@ -45,7 +45,7 @@ rule ligand_pdbqt:
     input:
         "sample_data/{id}/{id}_ligand_opt.mol2"
     output:
-        "sample_data/{id}/{id}_ligand.pdbqt"
+        "vina/inputs/{id}/{id}_ligand.pdbqt"
     shell:
         """
         mk_prepare_ligand.py -i {input} -o {output}
@@ -56,10 +56,10 @@ rule ligand_pdbqt:
 rule config:
     input:
         mol2 = "sample_data/{id}/{id}_ligand_opt.mol2",
-        receptor = "sample_data/{id}/{id}_protein.pdbqt",
-        ligand = "sample_data/{id}/{id}_ligand.pdbqt"
+        receptor = "vina/inputs/{id}/{id}_protein.pdbqt",
+        ligand = "vina/inputs/{id}/{id}_ligand.pdbqt"
     output:
-        "sample_data/{id}/{id}_config.txt"
+        "vina/inputs/{id}/{id}_config.txt"
     conda:
         "docking_pipeline"
     script:
@@ -68,55 +68,33 @@ rule config:
 #run vina using config file
 rule run_vina:
     input:
-        "sample_data/{id}/{id}_config.txt"
+        "vina/inputs/{id}/{id}_config.txt"
     output:
-        "sample_data/{id}/{id}_vina_out.pdbqt"
+        "vina/outputs/{id}_vina_out.pdbqt"
     shell:
         """
+        mkdir -p vina/outputs/
         vina --config {input} --out {output}
         """
 
-#prepare receptor - add hydrogens
-rule fix_mol2:
+rule rebuild_sdf:
     input:
-        "sample_data/{id}/{id}_protein.mol2"
+        mol2="sample_data/{id}/{id}_ligand.mol2",
+        sdf="sample_data/{id}/{id}_ligand.sdf"
     output:
-        "sample_data/{id}/{id}_proteinH.mol2"
-    shell:
-        """
-        obabel {input} -O {output} -h
-        """       
+        fixed="rdock/inputs/{id}/{id}_ligand_fixed.sdf"
+    conda:
+        "docking_pipeline"
+    script:
+        "scripts/clean_ligand.py"
 
-#next, fix ligand by making 3D and adding hydrogens
-rule fix_sdf:
-    input:
-        "sample_data/{id}/{id}_ligand.sdf"
-    output:
-        "sample_data/{id}/{id}_ligand_fixed.sdf"
-    shell:
-        """
-        obabel {input} -O {output} --gen3d -p 7.4 --rebuild-bonds --partialcharge gasteiger
-        """
 
-#another cleanup option
-#mol2 to sdf - often cleaner
-rule fix:
-    input:
-        mol="sample_data/{id}/{id}_ligand.mol2"
-    output:
-        fixed="sample_data/{id}/{id}_ligand_fixed.sdf"
-    shell:
-        """
-        obabel {input.mol} -O {output.fixed} -h
-        """
-    
-#first step of rdock is system definition - write .prm file 
 rule write_prm:
     input:
-        receptor="sample_data/{id}/{id}_proteinH.mol2",
-        ligand="sample_data/{id}/{id}_ligand_fixed.sdf"
+        receptor="sample_data/{id}/{id}_protein.mol2",
+        ligand="rdock/inputs/{id}/{id}_ligand_fixed.sdf"
     output:
-        "sample_data/{id}/{id}_protein.prm"
+        "rdock/inputs/{id}/{id}_protein.prm"
     shell:
         """
         cat << 'EOF' > {output} 
@@ -144,28 +122,25 @@ END_SECTION
 EOF
         """
 
-#next rdock requires .as file which defines region of receptor that ligand should bind into
-#this is called cavity mapping
 rule cavity_mapping:
     input:
-        "sample_data/{id}/{id}_protein.prm"
+        "rdock/inputs/{id}/{id}_protein.prm"
     output:
-        "sample_data/{id}/{id}_protein.as"
+        "rdock/inputs/{id}/{id}_protein.as"
     shell:
         """
         rbcavity -r {input} -W
         """
 
-#last step is to actually run rdock
-#output is a .sd file
 rule run_rdock:
     input:
-        ligand="sample_data/{id}/{id}_ligand_fixed.sdf",
-        receptor="sample_data/{id}/{id}_protein.prm"
+        ligand="rdock/inputs/{id}/{id}_ligand_fixed.sdf",
+        receptor="rdock/inputs/{id}/{id}_protein.prm"
     output:
-        docked="sample_data/{id}/{id}_rdock_out.sd"
+        docked="rdock/outputs/{id}_rdock_out.sd"
     shell:
         """
+        mkdir -p rdock/outputs/
         OUT_PREFIX="{output.docked}"
-        rbdock -i {input.ligand} -o "$${{OUT_PREFIX%.sd}}" -r {input.receptor} -p dock.prm
+        rbdock -i {input.ligand} -o rdock/outputs/{wildcards.id}_rdock_out -r {input.receptor} -p dock.prm
         """
