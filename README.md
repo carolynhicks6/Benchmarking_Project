@@ -8,7 +8,13 @@ git clone https://github.com/carolynhicks6/Benchmarking_Project.git
 cd Benchmarking_Project/
 ```
 ### Creating conda environment, installing packages, and running code
-First, create and activate the conda environment. 
+The conda environment for this project was created using Miniconda3. For directions on installing on Linux, see https://www.anaconda.com/docs/getting-started/miniconda/install/linux-install. 
+Check for successful installation using:
+```
+which conda
+```
+If this outputs a file path, the installation was successful. 
+Once verifying this, create and activate the conda environment. 
 ```
 conda create --name docking_pipeline
 conda activate docking_pipeline
