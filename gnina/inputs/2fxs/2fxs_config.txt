@@ -1,8 +1,0 @@
-receptor = gnina/inputs/2fxs/2fxs_proteinH.pdb
-ligand = gnina/inputs/2fxs/2fxs_ligand_fixed.sdf
-center_x = 21.751
-center_y = 35.919
-center_z = 5.549
-size_x = 20.0
-size_y = 20.0
-size_z = 20.0

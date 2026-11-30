@@ -1,8 +1,0 @@
-receptor = 1bzc_proteinH.pdb
-ligand = 1bzc_ligand_fixed.sdf
-center_x = -18.961
-center_y = 53.793
-center_z = 17.691
-size_x = 20.0
-size_y = 20.0
-size_z = 20.0
