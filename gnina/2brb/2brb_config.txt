@@ -1,0 +1,8 @@
+receptor = gnina/inputs/2brb/2brb_proteinH.pdb
+ligand = gnina/inputs/2brb/2brb_ligand_fixed.sdf
+center_x = 17.028
+center_y = -2.785
+center_z = 10.500
+size_x = 20.0
+size_y = 20.0
+size_z = 20.0

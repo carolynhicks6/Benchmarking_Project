@@ -1,0 +1,8 @@
+receptor = gnina/inputs/1vso/1vso_proteinH.pdb
+ligand = gnina/inputs/1vso/1vso_ligand_fixed.sdf
+center_x = 39.506
+center_y = 5.730
+center_z = 6.877
+size_x = 20.0
+size_y = 20.0
+size_z = 20.0

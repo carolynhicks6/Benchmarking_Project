@@ -1,0 +1,8 @@
+receptor = gnina/inputs/1nc3/1nc3_proteinH.pdb
+ligand = gnina/inputs/1nc3/1nc3_ligand_fixed.sdf
+center_x = 55.869
+center_y = 39.004
+center_z = 20.976
+size_x = 20.0
+size_y = 20.0
+size_z = 20.0

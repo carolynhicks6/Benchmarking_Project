@@ -1,0 +1,8 @@
+receptor = gnina/inputs/1owh/1owh_proteinH.pdb
+ligand = gnina/inputs/1owh/1owh_ligand_fixed.sdf
+center_x = 23.294
+center_y = 15.247
+center_z = 31.718
+size_x = 20.0
+size_y = 20.0
+size_z = 20.0
