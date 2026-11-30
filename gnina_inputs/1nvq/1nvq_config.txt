@@ -1,0 +1,8 @@
+receptor = gnina/inputs/1nvq/1nvq_proteinH.pdb
+ligand = gnina/inputs/1nvq/1nvq_ligand_fixed.sdf
+center_x = 4.871
+center_y = 6.121
+center_z = 16.265
+size_x = 20.0
+size_y = 20.0
+size_z = 20.0
