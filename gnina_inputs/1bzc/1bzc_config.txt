@@ -1,5 +1,5 @@
-receptor = 1bzc_proteinH.pdb
-ligand = 1bzc_ligand_fixed.sdf
+receptor = Benchmarking_Project/gnina_inputs/1bzc/1bzc_proteinH.pdb
+ligand = Benchmarking_Project/gnina_inputs/1bzc/1bzc_ligand_fixed.sdf
 center_x = -18.961
 center_y = 53.793
 center_z = 17.691
