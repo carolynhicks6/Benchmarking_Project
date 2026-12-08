@@ -1,6 +1,6 @@
-# BIOI 500 Benchmarking Project: Assessing accuracy, memory usage, and runtime of Autodock Vina, rDock, and GNINA for redocking and virtual screening
+# BIOI 500 Benchmarking Project: Assessing accuracy, memory usage, and runtime of Autodock Vina, rDock, and GNINA for redocking using the PDBind CASF-2016 Dataset
 ### Code overview
-Autodock Vina, rDock, and GNINA are three popular tools for molecular docking. My code utilizes a snakemake file to prepare input files for each of these tools given a randomized subset of files from the CASF-2016 PDB benchmarking set. Once the snakemake file prepares inputs, Autodock and rDock runs are integrated into the workflow. Due to GPU constraints, a web-based colab script was used to run GNINA separate from the rest of the project workflow. 
+Autodock Vina, rDock, and GNINA are three popular tools for molecular docking. Using snakemake files, my pipeline filters file errors, prepares input files for all three tools utilizing a combination of CLI commands and python scripts, runs docking simulations for AutoDock Vina and rDock, and outputs docked poses for each PDB ID as well as performance metrics from the snakemake benchmark directive. Lastly, root mean square deviation (RMSD) accuracy metrics are calculated for each docked pose using a python script. Due to GPU constraints, a web-based colab script was used to run GNINA separate from the rest of the project workflow. Data was generated using a random subset of PDB IDs and associated files from the PDBind CASF-2016 Dataset, which is commonly used for benchmarking docking tools. 
 ### Initial project setup
 First, clone the repo into your machine and navigate into the project directory. 
 ```
@@ -27,19 +27,25 @@ Next, install the required packages.
 ```
 conda install -c conda-forge meeko vina rDock obabel mdanalysis pdb2pqr
 ```
-In order to run the snakemake file, use the following command.
+First, run the file preparation snakemake using the following command.
 ```
-snakemake -s Snakefile.smk -c 1 --use-conda
+snakemake -s fie_prep.smk -c 1 --use-conda
+```
+Next, the vina and rdock snakemake files can be run using the same command with the respective file name.
+```
+snakemake -s vina.smk -c 1 --use-conda
+snakemake -s rdock.smk -c 1 --use-conda
 ```
 To deactivate the conda environment, run the following command:
 ```
 conda deactivate docking_pipeline
 ```
 ### Colab script: GNINA
-A link to the original script can be found here:
-https://colab.research.google.com/github/MolSSI-Education/iqb-2025/blob/main/04_Cheminfo_crash_course.ipynb 
-Current edits to run code on 1bzc are shown here:
-https://colab.research.google.com/drive/13wA-c4P7b5n2CX9TgKDV5iN-RPrlenSr#scrollTo=uRm7Jby4V6Pq
+The colab script developed to run GNINA on the dataset can be found here: https://colab.research.google.com/drive/1h4TUzSvdzbtBM25J6mjCzUu7nFRLLsYs?usp=sharing
+In order to run the code, first connect to T4 GPU runtime by pressing the connect button in the upper right corner and selecting the correct runtime type. 
+Before running code, your screen should look like this with a checkmark in the upper right corner and T4 (Python 3) in the lower right corner:
+<img width="1339" height="662" alt="Screenshot 2026-12-07 at 9 37 53 PM" src="https://github.com/user-attachments/assets/d6565446-060f-4759-a189-5fc7d9f2bbd8" />
+Then, upload the gnina_inputs directory generated from file_prep.smk into your Google Drive and run each code chunk in order. A snakefile will be written to gnina_inputs/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina_inputs in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.  
 
 ### Inputs
 The initial input is shown in sample_data, with each subdirectory corresponding to a pdb code. The files in each subdirectory correspond to .pdb formats for the protein and binding pocket, .mol2 for the protein, ligand, and geometry optimized ligand, and .sdf for the ligand. The inputs for each section of analysis are shown in the snakemake. 
