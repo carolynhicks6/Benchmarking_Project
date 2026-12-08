@@ -48,8 +48,10 @@ Before running code, your screen should look like this with a checkmark in the u
 Then, upload the gnina_inputs directory generated from file_prep.smk into your Google Drive and run each code chunk in order. A snakefile will be written to gnina_inputs/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina_inputs in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.  
 
 ### Inputs
-The initial input is shown in sample_data, with each subdirectory corresponding to a pdb code. The files in each subdirectory correspond to .pdb formats for the protein and binding pocket, .mol2 for the protein, ligand, and geometry optimized ligand, and .sdf for the ligand. The inputs for each section of analysis are shown in the snakemake. 
+The initial input is shown in CASF_subset, with each subdirectory corresponding to a pdb code. The files in each subdirectory correspond to .pdb formats for the protein and binding pocket, .mol2 for the protein, ligand, and geometry optimized ligand, and .sdf for the ligand. These files have to undergo certain fixes and format conversions specific to each tool, and the inputs for each section of analysis are outlined in the snakemake files. 
 
 ### Expected outputs
-The outputs for Autodock Vina is a .pdbqt file, GNINA is a .sdf file, and rDock is a .sd file. These coordinate files contain ranked poses and scoring data. 
+The outputs for Autodock Vina is a .pdbqt file, GNINA is a .sdf file, and rDock is a .sd file. To look at actual scores of the docking runs, AutoDock Vina and GNINA have a separate output .log file which organizes overall affinity (Kcal/mol) and tool scoring into a table. Kcal/mol should be a negative number while the tool scoring should be close to 1. For rDock, the score is written in the .sf file after the coordinates underneath <score>. The number underneath represents the affinity in kJ/mol. 
+In addition to docked coordinate files, a benchmark/ directory will contain .tsv files for each docking run. This contains metrics such as runtime and memory useage, which will be used to compare the tools to each other.
+Lastly, an RMSD report will be generated. 
  
