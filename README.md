@@ -1,6 +1,19 @@
 # BIOI 500 Benchmarking Project: Assessing accuracy, memory usage, and runtime of Autodock Vina, rDock, and GNINA for redocking using the PDBind CASF-2016 Dataset
 ### Code overview
 Autodock Vina, rDock, and GNINA are three popular tools for molecular docking. Using snakemake files, my pipeline filters file errors, prepares input files for all three tools utilizing a combination of CLI commands and python scripts, runs docking simulations for AutoDock Vina and rDock, and outputs docked poses for each PDB ID as well as performance metrics from the snakemake benchmark directive. Lastly, root mean square deviation (RMSD) accuracy metrics are calculated for each docked pose using a python script. Due to GPU constraints, a web-based colab script was used to run GNINA separate from the rest of the project workflow. Data was generated using a random subset of PDB IDs and associated files from the PDBind CASF-2016 Dataset, which is commonly used for benchmarking docking tools. 
+
+### Useful Links to Data and Software
+CASF: https://www.pdbbind-plus.org.cn/casf
+Snakemake: https://snakemake.readthedocs.io/en/stable/ 
+AutoDock: https://autodock-vina.readthedocs.io/en/latest/
+rDock: https://rdock.sourceforge.net/documentation/
+gNINA: https://colab.research.google.com/github/MolSSI-Education/iqb-2025/blob/main/04_Cheminfo_crash_course.ipynb
+RDKit: https://rdkit.org
+Meeko: https://meeko.readthedocs.io/en/develop/
+Obabel: https://open-babel.readthedocs.io/en/latest/Command-line_tools/babel.html
+MDAnalysis: https://www.mdanalysis.org
+spyrmsd: https://spyrmsd.readthedocs.io/en/develop/
+
 ### Initial project setup
 First, clone the repo into your machine and navigate into the project directory. 
 ```
