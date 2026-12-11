@@ -1,8 +1,0 @@
-receptor = gnina/inputs/2c3i/2c3i_proteinH.pdb
-ligand = gnina/inputs/2c3i/2c3i_ligand_fixed.sdf
-center_x = 26.683
-center_y = 50.647
-center_z = -0.535
-size_x = 20.0
-size_y = 20.0
-size_z = 20.0
