@@ -14,7 +14,7 @@ rule run_rdock:
     output:
         docked="rdock/outputs/{id}_rdock_out.sd"
     benchmark:
-        "benchmark/rdock/{id}.tsv"
+        "benchmark/rdock/{id}_performance.tsv"
     shell:
         """
         mkdir -p rdock/outputs/
