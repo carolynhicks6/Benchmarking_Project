@@ -3,15 +3,15 @@
 Autodock Vina, rDock, and GNINA are three popular tools for molecular docking. Using snakemake files, my pipeline filters file errors, prepares input files for all three tools utilizing a combination of CLI commands and python scripts, runs docking simulations for AutoDock Vina and rDock, and outputs docked poses for each PDB ID as well as performance metrics from the snakemake benchmark directive. Lastly, root mean square deviation (RMSD) accuracy metrics are calculated for each docked pose using a python script. Due to GPU constraints, a web-based colab script was used to run GNINA separate from the rest of the project workflow. Data was generated using a random subset of PDB IDs and associated files from the PDBind CASF-2016 Dataset, which is commonly used for benchmarking docking tools. 
 
 ### Useful Links to Data and Software
-CASF: https://www.pdbbind-plus.org.cn/casf
-Snakemake: https://snakemake.readthedocs.io/en/stable/ 
-AutoDock: https://autodock-vina.readthedocs.io/en/latest/
-rDock: https://rdock.sourceforge.net/documentation/
-gNINA: https://colab.research.google.com/github/MolSSI-Education/iqb-2025/blob/main/04_Cheminfo_crash_course.ipynb
-RDKit: https://rdkit.org
-Meeko: https://meeko.readthedocs.io/en/develop/
-Obabel: https://open-babel.readthedocs.io/en/latest/Command-line_tools/babel.html
-MDAnalysis: https://www.mdanalysis.org
+CASF: https://www.pdbbind-plus.org.cn/casf \
+Snakemake: https://snakemake.readthedocs.io/en/stable/ \
+AutoDock: https://autodock-vina.readthedocs.io/en/latest/ \
+rDock: https://rdock.sourceforge.net/documentation/ \
+gNINA: https://colab.research.google.com/github/MolSSI-Education/iqb-2025/blob/main/04_Cheminfo_crash_course.ipynb \
+RDKit: https://rdkit.org \
+Meeko: https://meeko.readthedocs.io/en/develop/ \
+Obabel: https://open-babel.readthedocs.io/en/latest/Command-line_tools/babel.html \
+MDAnalysis: https://www.mdanalysis.org \
 spyrmsd: https://spyrmsd.readthedocs.io/en/develop/
 
 ### Initial project setup
@@ -38,7 +38,8 @@ When the environment is active, the terminal prompt should look like this:
 ```
 Next, install the required packages. 
 ```
-conda install -c conda-forge meeko vina rDock obabel mdanalysis pdb2pqr
+conda install -c conda-forge meeko vina rDock obabel mdanalysis pdb2pqr rdkit
+pip install spyrmsd
 ```
 First, run the file preparation snakemake using the following command.
 ```
@@ -53,12 +54,21 @@ To deactivate the conda environment, run the following command:
 ```
 conda deactivate docking_pipeline
 ```
-### Colab script: GNINA
+To run snakemake files again, the output directories must be removed. Each file has cleaning rules to do so. Run the following command replacing <script_name> with the actual file name.
+```
+snakemake -s <script_name> -c 1 clean
+```
+
+### Colab script: GNINA 
 The colab script developed to run GNINA on the dataset can be found here: https://colab.research.google.com/drive/1h4TUzSvdzbtBM25J6mjCzUu7nFRLLsYs?usp=sharing
 In order to run the code, first connect to T4 GPU runtime by pressing the connect button in the upper right corner and selecting the correct runtime type. 
 Before running code, your screen should look like this with a checkmark in the upper right corner and T4 (Python 3) in the lower right corner:
 <img width="1339" height="662" alt="Screenshot 2026-12-07 at 9 37 53 PM" src="https://github.com/user-attachments/assets/d6565446-060f-4759-a189-5fc7d9f2bbd8" />
-Then, upload the gnina_inputs directory generated from file_prep.smk into your Google Drive and run each code chunk in order. A snakefile will be written to gnina_inputs/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina_inputs in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.  
+Then, upload the gnina/ directory generated from file_prep.smk into your Google Drive and run each code chunk in order. A snakefile will be written to gnina/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.
+To complete the gnina portion of analysis, upload the updated gnina folder into your Benchmarking_Project/ folder and run the following command:
+```
+snakemake -s gnina.smk -c 1 --use-conda
+```
 
 ### Inputs
 The initial input is shown in CASF_subset, with each subdirectory corresponding to a pdb code. The files in each subdirectory correspond to .pdb formats for the protein and binding pocket, .mol2 for the protein, ligand, and geometry optimized ligand, and .sdf for the ligand. These files have to undergo certain fixes and format conversions specific to each tool, and the inputs for each section of analysis are outlined in the snakemake files. 
@@ -68,3 +78,5 @@ The outputs for Autodock Vina is a .pdbqt file, GNINA is a .sdf file, and rDock 
 In addition to docked coordinate files, a benchmark/ directory will contain .tsv files for each docking run. This contains metrics such as runtime and memory useage, which will be used to compare the tools to each other.
 Lastly, an RMSD report will be generated. 
  
+### Making Figures
+Randomized PDB ID subsets were made of n=1, n=6, n=11...n=41 using shuf -n in the command line. These subsets were used to scale runtime and memory across the whole dataset. These metrics, along with RMSD calculations were compiled from the benchmark/ folder into an excel spreadsheet. Graphs for analysis were also created in excel. The original excel file can be found here: https://loyolauniversitychicago-my.sharepoint.com/:x:/g/personal/chicks6_luc_edu/IQDhFmWaQsp2S7Ik7co894JqASdoJEyHdiQJzwqOZC84wyM?e=a2dPC9 
