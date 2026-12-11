@@ -46,3 +46,10 @@ rule rmsd:
         "docking_pipeline"
     script:
         "scripts/calc_rmsd.py"
+
+rule clean:
+    shell:
+        """
+        rm -r vina/outputs
+        rm -r benchmark/vina
+        """

@@ -28,3 +28,9 @@ rule rmsd:
         "docking_pipeline"
     script:
         "scripts/calc_rmsd.py"
+
+rule clean:
+    shell:
+        """
+        rm benchmark/gnina/gnina_results.csv
+        """
