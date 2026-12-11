@@ -1,33 +1,27 @@
-import os
-
 IDS = [line.strip() for line in open("subset_ids.txt")]
-
-VALID_IDS = [
-    pdb_id for pdb_id in IDS
-    if os.path.exists(f"vina/inputs/{pdb_id}/{pdb_id}_proteinH.pdb")
-]
 
 rule all:
     input:
-        expand("vina/inputs/{id}/{id}_proteinH.pdb", id=IDS), 
+        expand("vina/inputs/{id}/{id}_protein_H.pdb", id=IDS), 
         expand("vina/inputs/{id}/{id}_protein.pqr", id=IDS),
         expand("vina/inputs/{id}/{id}_protein.pdbqt", id=IDS),
         expand("vina/inputs/{id}/{id}_ligand.pdbqt", id=IDS),
         expand("vina/inputs/{id}/{id}_config.txt", id=IDS),
+        expand("rdock/inputs/{id}/{id}_ligand_ref.sdf", id=IDS),
         expand("rdock/inputs/{id}/{id}_protein.prm", id=IDS),
         expand("rdock/inputs/{id}/{id}_protein.as", id=IDS),
         expand("rdock/inputs/{id}/{id}_ligand_fixed.sdf", id=IDS),
-        expand("gnina/inputs/{id}/{id}_proteinH.pdb", id=VALID_IDS),
-        expand("gnina/inputs/{id}/{id}_ligand_fixed.sdf", id=VALID_IDS),
-        expand("gnina/inputs/{id}/{id}_config.txt", id=VALID_IDS)
+        expand("gnina/{id}/{id}_protein_H.pdb", id=IDS),
+        expand("gnina/{id}/{id}_ligand_fixed.sdf", id=IDS),
+        expand("gnina/{id}/{id}_config.txt", id=IDS)
 
 #remove unwanted water molecules, add heavy atoms and hydrogens where needed to new pdb file
 #pqr file contains additional info about atomic radii and atomic charges
 rule fix_pdb:
     input:
-        "subset/{id}/{id}_protein.pdb"
+        "CASF_subset/{id}/{id}_protein.pdb"
     output:
-        pdb = "vina/inputs/{id}/{id}_proteinH.pdb",
+        pdb = "vina/inputs/{id}/{id}_protein_H.pdb",
         pqr = "vina/inputs/{id}/{id}_protein.pqr"
     shell:
         """
@@ -35,7 +29,7 @@ rule fix_pdb:
         pdb2pqr --pdb-output={output.pdb} --pH=7.4 {input} {output.pqr} --whitespace
         """
 
-#output of previous rule to pdbqt
+#taking output of previous rule and converting to pdbqt
 # -xr preserve residues and treat as rigid
 # -r retain hydrogens
 rule protein_pdbqt:
@@ -48,6 +42,7 @@ rule protein_pdbqt:
         obabel {input} -O {output} -xr -r
         """
 
+#use cleaned ligand from rdock input to generate ligand pdbqt file
 #ligand preparation using meeko - specialized for small molecules
 rule ligand_pdbqt:
     input:
@@ -59,11 +54,11 @@ rule ligand_pdbqt:
         mk_prepare_ligand.py -i {input} -o {output}
         """
 
-#parse coordinates of crystal ligand from optimized mol2 and write config.txt
-#run with --use-conda
-rule config:
+#parse coordinates of crystal ligand from co-crystallized .mol2 using RDkit
+#write config file which contains file paths for ligand and receptor, search coordinates, and search box size
+rule write_vina_config:
     input:
-        mol2 = "subset/{id}/{id}_ligand_opt.mol2",
+        mol2 = "CASF_subset/{id}/{id}_ligand.mol2",
         receptor = "vina/inputs/{id}/{id}_protein.pdbqt",
         ligand = "vina/inputs/{id}/{id}_ligand.pdbqt"
     output:
@@ -73,13 +68,12 @@ rule config:
     script:
         "scripts/config.py"
 
-#fix ligand file using rdkit sanitation python script - checks valences, hybridization, and aromaticity 
-#add hydrogens
+#fix ligand file using rdkit sanitation python script - checks valences, hybridization, and aromaticity, add hydrogens
 #kekulize aromatic bonds
 rule rebuild_sdf:
     input:
-        mol2="subset/{id}/{id}_ligand.mol2",
-        sdf="subset/{id}/{id}_ligand.sdf"
+        mol2="CASF_subset/{id}/{id}_ligand.mol2",
+        sdf="CASF_subset/{id}/{id}_ligand.sdf"
     output:
         fixed="rdock/inputs/{id}/{id}_ligand_fixed.sdf"
     conda:
@@ -87,12 +81,23 @@ rule rebuild_sdf:
     script:
         "scripts/clean_ligand.py"
 
+#generate 3d reference ligand for rdock to use in cavity mapping
+rule ref_ligand:
+    input:
+        "CASF_subset/{id}/{id}_ligand.mol2"
+    output:
+        "rdock/inputs/{id}/{id}_ligand_ref.sdf"
+    shell:
+        """
+        obabel {input} -O {output} --gen3d
+        """
+
 #write prm file using command line
 #similar to vina config file - includes inputs and parameters to pass to rdock
 rule write_prm:
     input:
-        receptor="subset/{id}/{id}_protein.mol2",
-        ligand="rdock/inputs/{id}/{id}_ligand_fixed.sdf"
+        receptor="CASF_subset/{id}/{id}_protein.mol2",
+        ligand="rdock/inputs/{id}/{id}_ligand_ref.sdf"
     output:
         "rdock/inputs/{id}/{id}_protein.prm"
     shell:
@@ -139,14 +144,14 @@ rule cavity_mapping:
 #copying files from vina/inputs/ and rdock/inputs/
 rule gnina_files:
     input:
-        receptor="vina/inputs/{id}/{id}_proteinH.pdb",
+        receptor="vina/inputs/{id}/{id}_protein_H.pdb",
         ligand="rdock/inputs/{id}/{id}_ligand_fixed.sdf"
     output:
-        r_out="gnina/inputs/{id}/{id}_proteinH.pdb",
-        l_out="gnina/inputs/{id}/{id}_ligand_fixed.sdf"
+        r_out="gnina/{id}/{id}_protein_H.pdb",
+        l_out="gnina/{id}/{id}_ligand_fixed.sdf"
     shell:
         """
-        mkdir -p gnina/inputs/{wildcards.id}/
+        mkdir -p gnina/{wildcards.id}/
         cp {input.receptor} {output.r_out}
         cp {input.ligand} {output.l_out}
         """
@@ -156,11 +161,11 @@ rule gnina_files:
 #also defines coordinates for docking
 rule write_gnina_config:
     input:
-        mol2="subset/{id}/{id}_ligand_opt.mol2",
-        receptor="gnina/inputs/{id}/{id}_proteinH.pdb",
-        ligand="gnina/inputs/{id}/{id}_ligand_fixed.sdf"
+        mol2="CASF_subset/{id}/{id}_ligand.mol2",
+        receptor="gnina/{id}/{id}_protein_H.pdb",
+        ligand="gnina/{id}/{id}_ligand_fixed.sdf"
     output:
-        "gnina/inputs/{id}/{id}_config.txt"
+        "gnina/{id}/{id}_config.txt"
     conda:
         "docking_pipeline"
     script:
