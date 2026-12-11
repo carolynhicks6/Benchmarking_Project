@@ -15,7 +15,7 @@ rule run_vina:
         pose="vina/outputs/{id}/{id}_vina_out.pdbqt",
         scores="vina/outputs/{id}/{id}_docking.log"
     benchmark:
-        "benchmark/vina/{id}.tsv"
+        "benchmark/vina/{id}_performance.tsv"
     shell:
         """
         mkdir -p vina/outputs/{wildcards.id}/
