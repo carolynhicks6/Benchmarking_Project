@@ -65,7 +65,7 @@ The colab script developed to run GNINA on the dataset can be found here: https:
 In order to run the code, first connect to T4 GPU runtime by pressing the connect button in the upper right corner and selecting the correct runtime type. 
 Before running code, your screen should look like this with a checkmark in the upper right corner and T4 (Python 3) in the lower right corner:
 <img width="1339" height="662" alt="Screenshot 2026-12-07 at 9 37 53 PM" src="https://github.com/user-attachments/assets/d6565446-060f-4759-a189-5fc7d9f2bbd8" />
-Then, upload the gnina/ directory generated from file_prep.smk into your Google Drive and run each code chunk in order. A snakefile will be written to gnina/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.
+Then, upload the gnina/ directory generated from file_prep.smk into your Google Drive and run each code chunk in order. Make sure to upload subset_ids.txt with the desired PDB IDs to gnina/ in Drive as well. A snakefile will be written to gnina/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.
 To complete the gnina portion of analysis, upload the updated gnina folder into your Benchmarking_Project/ folder and run the following command:
 ```
 snakemake -s gnina.smk -c 1 --use-conda
@@ -81,3 +81,6 @@ Lastly, an RMSD report will be generated in the form of a .csv file.
  
 ### Making Figures
 Randomized PDB ID subsets were made of n=1, n=6, n=11...n=41 using shuf -n 5 in the command line. These subsets were used to scale runtime and memory across the whole dataset. These metrics, along with RMSD calculations were compiled from the benchmark/ folder into an excel spreadsheet. Graphs for analysis were also created in excel and the file can be found here: https://loyolauniversitychicago-my.sharepoint.com/:x:/g/personal/chicks6_luc_edu/IQDhFmWaQsp2S7Ik7co894JqASdoJEyHdiQJzwqOZC84wyM?e=a2dPC9 
+
+### Visualizing Outputs
+Lastly, to visualize outputs, files for docked and reference can be saved to your local environment and then uploaded into a molecular visualization software like PyMOL. Specifically in this experiment, I visualized the PDB IDs with the highest and lowest average RMSD for each tool. 
