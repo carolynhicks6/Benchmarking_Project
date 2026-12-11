@@ -66,7 +66,7 @@ In order to run the code, first connect to T4 GPU runtime by pressing the connec
 Before running code, your screen should look like this with a checkmark in the upper right corner and T4 (Python 3) in the lower right corner:
 <img width="1339" height="662" alt="Screenshot 2026-12-07 at 9 37 53 PM" src="https://github.com/user-attachments/assets/d6565446-060f-4759-a189-5fc7d9f2bbd8" />
 Then, upload the gnina/ directory generated from file_prep.smk into your Google Drive and run each code chunk in order. Make sure to upload subset_ids.txt with the desired PDB IDs to gnina/ in Drive as well. A snakefile will be written to gnina/ and file path conflicts from the gnina_config.txt files will be resolved. Upon running the snakemake, an outputs/ directory will be made within gnina in Google Drive containing docked poses, a scoring log, and benchmark performance metrics.
-To complete the gnina portion of analysis, remove the original gnina/ folder from your workspace, upload the updated gnina/ folder with the outputs/ subdirectory into your Benchmarking_Project/ folder, and run the following command:
+To complete the gnina portion of analysis, upload the gnina/outputs subdirectory into the original gnina/ folder in your Benchmarking_Project/ workspace. For this portion, I would recommend dowloading outputs/ and uploading to your VS code workspace as drag and is not permitted. Next, run the following command to copy files and calculate RMSD:
 ```
 snakemake -s gnina.smk -c 1 --use-conda
 ```
