@@ -1,0 +1,747 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+all                       1
+cavity_mapping            5
+fix_pdb                   5
+gnina_files               5
+ligand_pdbqt              5
+protein_pdbqt             5
+rebuild_sdf               4
+ref_ligand                5
+write_gnina_config        5
+write_prm                 5
+write_vina_config         5
+total                    50
+
+Select jobs to execute...
+
+[Fri Dec 11 11:17:38 2026]
+rule fix_pdb:
+    input: CASF_subset/3f3d/3f3d_protein.pdb
+    output: vina/inputs/3f3d/3f3d_protein_H.pdb, vina/inputs/3f3d/3f3d_protein.pqr
+    jobid: 3
+    reason: Missing output files: vina/inputs/3f3d/3f3d_protein.pqr, vina/inputs/3f3d/3f3d_protein_H.pdb
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:17:45 2026]
+Finished job 3.
+1 of 50 steps (2%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:17:45 2026]
+rule ref_ligand:
+    input: CASF_subset/1nc1/1nc1_ligand.mol2
+    output: rdock/inputs/1nc1/1nc1_ligand_ref.sdf
+    jobid: 26
+    reason: Missing output files: rdock/inputs/1nc1/1nc1_ligand_ref.sdf
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:05 2026]
+Finished job 26.
+2 of 50 steps (4%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:05 2026]
+rule fix_pdb:
+    input: CASF_subset/1bcu/1bcu_protein.pdb
+    output: vina/inputs/1bcu/1bcu_protein_H.pdb, vina/inputs/1bcu/1bcu_protein.pqr
+    jobid: 5
+    reason: Missing output files: vina/inputs/1bcu/1bcu_protein_H.pdb, vina/inputs/1bcu/1bcu_protein.pqr
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:06 2026]
+Finished job 5.
+3 of 50 steps (6%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:06 2026]
+rule fix_pdb:
+    input: CASF_subset/2hb1/2hb1_protein.pdb
+    output: vina/inputs/2hb1/2hb1_protein_H.pdb, vina/inputs/2hb1/2hb1_protein.pqr
+    jobid: 2
+    reason: Missing output files: vina/inputs/2hb1/2hb1_protein_H.pdb, vina/inputs/2hb1/2hb1_protein.pqr
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:09 2026]
+Finished job 2.
+4 of 50 steps (8%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:09 2026]
+rule protein_pdbqt:
+    input: vina/inputs/2hb1/2hb1_protein.pqr
+    output: vina/inputs/2hb1/2hb1_protein.pdbqt
+    jobid: 7
+    reason: Missing output files: vina/inputs/2hb1/2hb1_protein.pdbqt; Input files updated by another job: vina/inputs/2hb1/2hb1_protein.pqr
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:09 2026]
+Finished job 7.
+5 of 50 steps (10%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:09 2026]
+rule write_prm:
+    input: CASF_subset/1nc1/1nc1_protein.mol2, rdock/inputs/1nc1/1nc1_ligand_ref.sdf
+    output: rdock/inputs/1nc1/1nc1_protein.prm
+    jobid: 31
+    reason: Missing output files: rdock/inputs/1nc1/1nc1_protein.prm; Input files updated by another job: rdock/inputs/1nc1/1nc1_ligand_ref.sdf
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:09 2026]
+Finished job 31.
+6 of 50 steps (12%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:09 2026]
+rule protein_pdbqt:
+    input: vina/inputs/3f3d/3f3d_protein.pqr
+    output: vina/inputs/3f3d/3f3d_protein.pdbqt
+    jobid: 8
+    reason: Missing output files: vina/inputs/3f3d/3f3d_protein.pdbqt; Input files updated by another job: vina/inputs/3f3d/3f3d_protein.pqr
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:12 2026]
+Finished job 8.
+7 of 50 steps (14%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:12 2026]
+rule rebuild_sdf:
+    input: CASF_subset/2hb1/2hb1_ligand.mol2, CASF_subset/2hb1/2hb1_ligand.sdf
+    output: rdock/inputs/2hb1/2hb1_ligand_fixed.sdf
+    jobid: 14
+    reason: Missing output files: rdock/inputs/2hb1/2hb1_ligand_fixed.sdf
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:15 2026]
+Finished job 14.
+8 of 50 steps (16%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:15 2026]
+rule ref_ligand:
+    input: CASF_subset/3f3d/3f3d_ligand.mol2
+    output: rdock/inputs/3f3d/3f3d_ligand_ref.sdf
+    jobid: 28
+    reason: Missing output files: rdock/inputs/3f3d/3f3d_ligand_ref.sdf
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:15 2026]
+Finished job 28.
+9 of 50 steps (18%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:15 2026]
+rule fix_pdb:
+    input: CASF_subset/1nc1/1nc1_protein.pdb
+    output: vina/inputs/1nc1/1nc1_protein_H.pdb, vina/inputs/1nc1/1nc1_protein.pqr
+    jobid: 1
+    reason: Missing output files: vina/inputs/1nc1/1nc1_protein.pqr, vina/inputs/1nc1/1nc1_protein_H.pdb
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:17 2026]
+Finished job 1.
+10 of 50 steps (20%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:17 2026]
+rule protein_pdbqt:
+    input: vina/inputs/1bcu/1bcu_protein.pqr
+    output: vina/inputs/1bcu/1bcu_protein.pdbqt
+    jobid: 10
+    reason: Missing output files: vina/inputs/1bcu/1bcu_protein.pdbqt; Input files updated by another job: vina/inputs/1bcu/1bcu_protein.pqr
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:18 2026]
+Finished job 10.
+11 of 50 steps (22%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:18 2026]
+rule gnina_files:
+    input: vina/inputs/2hb1/2hb1_protein_H.pdb, rdock/inputs/2hb1/2hb1_ligand_fixed.sdf
+    output: gnina/2hb1/2hb1_protein_H.pdb, gnina/2hb1/2hb1_ligand_fixed.sdf
+    jobid: 42
+    reason: Missing output files: gnina/2hb1/2hb1_ligand_fixed.sdf, gnina/2hb1/2hb1_protein_H.pdb; Input files updated by another job: rdock/inputs/2hb1/2hb1_ligand_fixed.sdf, vina/inputs/2hb1/2hb1_protein_H.pdb
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:18 2026]
+Finished job 42.
+12 of 50 steps (24%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:18 2026]
+rule write_gnina_config:
+    input: CASF_subset/2hb1/2hb1_ligand.mol2, gnina/2hb1/2hb1_protein_H.pdb, gnina/2hb1/2hb1_ligand_fixed.sdf
+    output: gnina/2hb1/2hb1_config.txt
+    jobid: 47
+    reason: Missing output files: gnina/2hb1/2hb1_config.txt; Input files updated by another job: gnina/2hb1/2hb1_ligand_fixed.sdf, gnina/2hb1/2hb1_protein_H.pdb
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:25 2026]
+Finished job 47.
+13 of 50 steps (26%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:25 2026]
+rule ref_ligand:
+    input: CASF_subset/2hb1/2hb1_ligand.mol2
+    output: rdock/inputs/2hb1/2hb1_ligand_ref.sdf
+    jobid: 27
+    reason: Missing output files: rdock/inputs/2hb1/2hb1_ligand_ref.sdf
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:25 2026]
+Finished job 27.
+14 of 50 steps (28%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:25 2026]
+rule rebuild_sdf:
+    input: CASF_subset/2p15/2p15_ligand.mol2, CASF_subset/2p15/2p15_ligand.sdf
+    output: rdock/inputs/2p15/2p15_ligand_fixed.sdf
+    jobid: 18
+    reason: Missing output files: rdock/inputs/2p15/2p15_ligand_fixed.sdf
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:27 2026]
+Finished job 18.
+15 of 50 steps (30%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:27 2026]
+rule fix_pdb:
+    input: CASF_subset/2p15/2p15_protein.pdb
+    output: vina/inputs/2p15/2p15_protein_H.pdb, vina/inputs/2p15/2p15_protein.pqr
+    jobid: 4
+    reason: Missing output files: vina/inputs/2p15/2p15_protein.pqr, vina/inputs/2p15/2p15_protein_H.pdb
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:30 2026]
+Finished job 4.
+16 of 50 steps (32%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:30 2026]
+rule protein_pdbqt:
+    input: vina/inputs/2p15/2p15_protein.pqr
+    output: vina/inputs/2p15/2p15_protein.pdbqt
+    jobid: 9
+    reason: Missing output files: vina/inputs/2p15/2p15_protein.pdbqt; Input files updated by another job: vina/inputs/2p15/2p15_protein.pqr
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:31 2026]
+Finished job 9.
+17 of 50 steps (34%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:31 2026]
+rule rebuild_sdf:
+    input: CASF_subset/1nc1/1nc1_ligand.mol2, CASF_subset/1nc1/1nc1_ligand.sdf
+    output: rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    jobid: 12
+    reason: Missing output files: rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:33 2026]
+Finished job 12.
+18 of 50 steps (36%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:33 2026]
+rule gnina_files:
+    input: vina/inputs/1nc1/1nc1_protein_H.pdb, rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    output: gnina/1nc1/1nc1_protein_H.pdb, gnina/1nc1/1nc1_ligand_fixed.sdf
+    jobid: 41
+    reason: Missing output files: gnina/1nc1/1nc1_protein_H.pdb, gnina/1nc1/1nc1_ligand_fixed.sdf; Input files updated by another job: vina/inputs/1nc1/1nc1_protein_H.pdb, rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:33 2026]
+Finished job 41.
+19 of 50 steps (38%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:33 2026]
+rule write_gnina_config:
+    input: CASF_subset/1nc1/1nc1_ligand.mol2, gnina/1nc1/1nc1_protein_H.pdb, gnina/1nc1/1nc1_ligand_fixed.sdf
+    output: gnina/1nc1/1nc1_config.txt
+    jobid: 46
+    reason: Missing output files: gnina/1nc1/1nc1_config.txt; Input files updated by another job: gnina/1nc1/1nc1_protein_H.pdb, gnina/1nc1/1nc1_ligand_fixed.sdf
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:37 2026]
+Finished job 46.
+20 of 50 steps (40%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:37 2026]
+rule rebuild_sdf:
+    input: CASF_subset/1bcu/1bcu_ligand.mol2, CASF_subset/1bcu/1bcu_ligand.sdf
+    output: rdock/inputs/1bcu/1bcu_ligand_fixed.sdf
+    jobid: 20
+    reason: Missing output files: rdock/inputs/1bcu/1bcu_ligand_fixed.sdf
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:39 2026]
+Finished job 20.
+21 of 50 steps (42%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:39 2026]
+rule protein_pdbqt:
+    input: vina/inputs/1nc1/1nc1_protein.pqr
+    output: vina/inputs/1nc1/1nc1_protein.pdbqt
+    jobid: 6
+    reason: Missing output files: vina/inputs/1nc1/1nc1_protein.pdbqt; Input files updated by another job: vina/inputs/1nc1/1nc1_protein.pqr
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:40 2026]
+Finished job 6.
+22 of 50 steps (44%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:40 2026]
+rule gnina_files:
+    input: vina/inputs/1bcu/1bcu_protein_H.pdb, rdock/inputs/1bcu/1bcu_ligand_fixed.sdf
+    output: gnina/1bcu/1bcu_protein_H.pdb, gnina/1bcu/1bcu_ligand_fixed.sdf
+    jobid: 45
+    reason: Missing output files: gnina/1bcu/1bcu_protein_H.pdb, gnina/1bcu/1bcu_ligand_fixed.sdf; Input files updated by another job: rdock/inputs/1bcu/1bcu_ligand_fixed.sdf, vina/inputs/1bcu/1bcu_protein_H.pdb
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:40 2026]
+Finished job 45.
+23 of 50 steps (46%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:40 2026]
+rule write_prm:
+    input: CASF_subset/2hb1/2hb1_protein.mol2, rdock/inputs/2hb1/2hb1_ligand_ref.sdf
+    output: rdock/inputs/2hb1/2hb1_protein.prm
+    jobid: 32
+    reason: Missing output files: rdock/inputs/2hb1/2hb1_protein.prm; Input files updated by another job: rdock/inputs/2hb1/2hb1_ligand_ref.sdf
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:40 2026]
+Finished job 32.
+24 of 50 steps (48%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:40 2026]
+rule cavity_mapping:
+    input: rdock/inputs/2hb1/2hb1_protein.prm
+    output: rdock/inputs/2hb1/2hb1_protein.as
+    jobid: 37
+    reason: Missing output files: rdock/inputs/2hb1/2hb1_protein.as; Input files updated by another job: rdock/inputs/2hb1/2hb1_protein.prm
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:53 2026]
+Finished job 37.
+25 of 50 steps (50%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:53 2026]
+rule write_gnina_config:
+    input: CASF_subset/1bcu/1bcu_ligand.mol2, gnina/1bcu/1bcu_protein_H.pdb, gnina/1bcu/1bcu_ligand_fixed.sdf
+    output: gnina/1bcu/1bcu_config.txt
+    jobid: 50
+    reason: Missing output files: gnina/1bcu/1bcu_config.txt; Input files updated by another job: gnina/1bcu/1bcu_protein_H.pdb, gnina/1bcu/1bcu_ligand_fixed.sdf
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:19:56 2026]
+Finished job 50.
+26 of 50 steps (52%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:57 2026]
+rule ref_ligand:
+    input: CASF_subset/1bcu/1bcu_ligand.mol2
+    output: rdock/inputs/1bcu/1bcu_ligand_ref.sdf
+    jobid: 30
+    reason: Missing output files: rdock/inputs/1bcu/1bcu_ligand_ref.sdf
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:57 2026]
+Finished job 30.
+27 of 50 steps (54%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:57 2026]
+rule write_prm:
+    input: CASF_subset/1bcu/1bcu_protein.mol2, rdock/inputs/1bcu/1bcu_ligand_ref.sdf
+    output: rdock/inputs/1bcu/1bcu_protein.prm
+    jobid: 35
+    reason: Missing output files: rdock/inputs/1bcu/1bcu_protein.prm; Input files updated by another job: rdock/inputs/1bcu/1bcu_ligand_ref.sdf
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:19:57 2026]
+Finished job 35.
+28 of 50 steps (56%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:19:57 2026]
+rule cavity_mapping:
+    input: rdock/inputs/1bcu/1bcu_protein.prm
+    output: rdock/inputs/1bcu/1bcu_protein.as
+    jobid: 40
+    reason: Missing output files: rdock/inputs/1bcu/1bcu_protein.as; Input files updated by another job: rdock/inputs/1bcu/1bcu_protein.prm
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:08 2026]
+Finished job 40.
+29 of 50 steps (58%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:08 2026]
+rule ligand_pdbqt:
+    input: rdock/inputs/2p15/2p15_ligand_fixed.sdf
+    output: vina/inputs/2p15/2p15_ligand.pdbqt
+    jobid: 17
+    reason: Missing output files: vina/inputs/2p15/2p15_ligand.pdbqt; Input files updated by another job: rdock/inputs/2p15/2p15_ligand_fixed.sdf
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:11 2026]
+Finished job 17.
+30 of 50 steps (60%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:11 2026]
+rule write_vina_config:
+    input: CASF_subset/2p15/2p15_ligand.mol2, vina/inputs/2p15/2p15_protein.pdbqt, vina/inputs/2p15/2p15_ligand.pdbqt
+    output: vina/inputs/2p15/2p15_config.txt
+    jobid: 24
+    reason: Missing output files: vina/inputs/2p15/2p15_config.txt; Input files updated by another job: vina/inputs/2p15/2p15_ligand.pdbqt, vina/inputs/2p15/2p15_protein.pdbqt
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:20:14 2026]
+Finished job 24.
+31 of 50 steps (62%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:14 2026]
+rule gnina_files:
+    input: vina/inputs/3f3d/3f3d_protein_H.pdb, rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    output: gnina/3f3d/3f3d_protein_H.pdb, gnina/3f3d/3f3d_ligand_fixed.sdf
+    jobid: 43
+    reason: Missing output files: gnina/3f3d/3f3d_ligand_fixed.sdf, gnina/3f3d/3f3d_protein_H.pdb; Input files updated by another job: vina/inputs/3f3d/3f3d_protein_H.pdb
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:14 2026]
+Finished job 43.
+32 of 50 steps (64%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:14 2026]
+rule write_gnina_config:
+    input: CASF_subset/3f3d/3f3d_ligand.mol2, gnina/3f3d/3f3d_protein_H.pdb, gnina/3f3d/3f3d_ligand_fixed.sdf
+    output: gnina/3f3d/3f3d_config.txt
+    jobid: 48
+    reason: Missing output files: gnina/3f3d/3f3d_config.txt; Input files updated by another job: gnina/3f3d/3f3d_ligand_fixed.sdf, gnina/3f3d/3f3d_protein_H.pdb
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:20:17 2026]
+Finished job 48.
+33 of 50 steps (66%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:17 2026]
+rule write_prm:
+    input: CASF_subset/3f3d/3f3d_protein.mol2, rdock/inputs/3f3d/3f3d_ligand_ref.sdf
+    output: rdock/inputs/3f3d/3f3d_protein.prm
+    jobid: 33
+    reason: Missing output files: rdock/inputs/3f3d/3f3d_protein.prm; Input files updated by another job: rdock/inputs/3f3d/3f3d_ligand_ref.sdf
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:17 2026]
+Finished job 33.
+34 of 50 steps (68%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:17 2026]
+rule cavity_mapping:
+    input: rdock/inputs/3f3d/3f3d_protein.prm
+    output: rdock/inputs/3f3d/3f3d_protein.as
+    jobid: 38
+    reason: Missing output files: rdock/inputs/3f3d/3f3d_protein.as; Input files updated by another job: rdock/inputs/3f3d/3f3d_protein.prm
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:30 2026]
+Finished job 38.
+35 of 50 steps (70%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:30 2026]
+rule ref_ligand:
+    input: CASF_subset/2p15/2p15_ligand.mol2
+    output: rdock/inputs/2p15/2p15_ligand_ref.sdf
+    jobid: 29
+    reason: Missing output files: rdock/inputs/2p15/2p15_ligand_ref.sdf
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:39 2026]
+Finished job 29.
+36 of 50 steps (72%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:39 2026]
+rule write_prm:
+    input: CASF_subset/2p15/2p15_protein.mol2, rdock/inputs/2p15/2p15_ligand_ref.sdf
+    output: rdock/inputs/2p15/2p15_protein.prm
+    jobid: 34
+    reason: Missing output files: rdock/inputs/2p15/2p15_protein.prm; Input files updated by another job: rdock/inputs/2p15/2p15_ligand_ref.sdf
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:20:39 2026]
+Finished job 34.
+37 of 50 steps (74%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:20:39 2026]
+rule cavity_mapping:
+    input: rdock/inputs/2p15/2p15_protein.prm
+    output: rdock/inputs/2p15/2p15_protein.as
+    jobid: 39
+    reason: Missing output files: rdock/inputs/2p15/2p15_protein.as; Input files updated by another job: rdock/inputs/2p15/2p15_protein.prm
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:08 2026]
+Finished job 39.
+38 of 50 steps (76%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:08 2026]
+rule ligand_pdbqt:
+    input: rdock/inputs/1bcu/1bcu_ligand_fixed.sdf
+    output: vina/inputs/1bcu/1bcu_ligand.pdbqt
+    jobid: 19
+    reason: Missing output files: vina/inputs/1bcu/1bcu_ligand.pdbqt; Input files updated by another job: rdock/inputs/1bcu/1bcu_ligand_fixed.sdf
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:10 2026]
+Finished job 19.
+39 of 50 steps (78%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:10 2026]
+rule write_vina_config:
+    input: CASF_subset/1bcu/1bcu_ligand.mol2, vina/inputs/1bcu/1bcu_protein.pdbqt, vina/inputs/1bcu/1bcu_ligand.pdbqt
+    output: vina/inputs/1bcu/1bcu_config.txt
+    jobid: 25
+    reason: Missing output files: vina/inputs/1bcu/1bcu_config.txt; Input files updated by another job: vina/inputs/1bcu/1bcu_protein.pdbqt, vina/inputs/1bcu/1bcu_ligand.pdbqt
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:21:13 2026]
+Finished job 25.
+40 of 50 steps (80%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:13 2026]
+rule ligand_pdbqt:
+    input: rdock/inputs/2hb1/2hb1_ligand_fixed.sdf
+    output: vina/inputs/2hb1/2hb1_ligand.pdbqt
+    jobid: 13
+    reason: Missing output files: vina/inputs/2hb1/2hb1_ligand.pdbqt; Input files updated by another job: rdock/inputs/2hb1/2hb1_ligand_fixed.sdf
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:15 2026]
+Finished job 13.
+41 of 50 steps (82%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:15 2026]
+rule write_vina_config:
+    input: CASF_subset/2hb1/2hb1_ligand.mol2, vina/inputs/2hb1/2hb1_protein.pdbqt, vina/inputs/2hb1/2hb1_ligand.pdbqt
+    output: vina/inputs/2hb1/2hb1_config.txt
+    jobid: 22
+    reason: Missing output files: vina/inputs/2hb1/2hb1_config.txt; Input files updated by another job: vina/inputs/2hb1/2hb1_protein.pdbqt, vina/inputs/2hb1/2hb1_ligand.pdbqt
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:21:18 2026]
+Finished job 22.
+42 of 50 steps (84%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:18 2026]
+rule gnina_files:
+    input: vina/inputs/2p15/2p15_protein_H.pdb, rdock/inputs/2p15/2p15_ligand_fixed.sdf
+    output: gnina/2p15/2p15_protein_H.pdb, gnina/2p15/2p15_ligand_fixed.sdf
+    jobid: 44
+    reason: Missing output files: gnina/2p15/2p15_protein_H.pdb, gnina/2p15/2p15_ligand_fixed.sdf; Input files updated by another job: rdock/inputs/2p15/2p15_ligand_fixed.sdf, vina/inputs/2p15/2p15_protein_H.pdb
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:18 2026]
+Finished job 44.
+43 of 50 steps (86%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:18 2026]
+rule write_gnina_config:
+    input: CASF_subset/2p15/2p15_ligand.mol2, gnina/2p15/2p15_protein_H.pdb, gnina/2p15/2p15_ligand_fixed.sdf
+    output: gnina/2p15/2p15_config.txt
+    jobid: 49
+    reason: Missing output files: gnina/2p15/2p15_config.txt; Input files updated by another job: gnina/2p15/2p15_ligand_fixed.sdf, gnina/2p15/2p15_protein_H.pdb
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:21:22 2026]
+Finished job 49.
+44 of 50 steps (88%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:22 2026]
+rule ligand_pdbqt:
+    input: rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    output: vina/inputs/1nc1/1nc1_ligand.pdbqt
+    jobid: 11
+    reason: Missing output files: vina/inputs/1nc1/1nc1_ligand.pdbqt; Input files updated by another job: rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:24 2026]
+Finished job 11.
+45 of 50 steps (90%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:24 2026]
+rule write_vina_config:
+    input: CASF_subset/1nc1/1nc1_ligand.mol2, vina/inputs/1nc1/1nc1_protein.pdbqt, vina/inputs/1nc1/1nc1_ligand.pdbqt
+    output: vina/inputs/1nc1/1nc1_config.txt
+    jobid: 21
+    reason: Missing output files: vina/inputs/1nc1/1nc1_config.txt; Input files updated by another job: vina/inputs/1nc1/1nc1_ligand.pdbqt, vina/inputs/1nc1/1nc1_protein.pdbqt
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:21:28 2026]
+Finished job 21.
+46 of 50 steps (92%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:28 2026]
+rule ligand_pdbqt:
+    input: rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    output: vina/inputs/3f3d/3f3d_ligand.pdbqt
+    jobid: 15
+    reason: Missing output files: vina/inputs/3f3d/3f3d_ligand.pdbqt
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:30 2026]
+Finished job 15.
+47 of 50 steps (94%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:30 2026]
+rule cavity_mapping:
+    input: rdock/inputs/1nc1/1nc1_protein.prm
+    output: rdock/inputs/1nc1/1nc1_protein.as
+    jobid: 36
+    reason: Missing output files: rdock/inputs/1nc1/1nc1_protein.as; Input files updated by another job: rdock/inputs/1nc1/1nc1_protein.prm
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:34 2026]
+Finished job 36.
+48 of 50 steps (96%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:34 2026]
+rule write_vina_config:
+    input: CASF_subset/3f3d/3f3d_ligand.mol2, vina/inputs/3f3d/3f3d_protein.pdbqt, vina/inputs/3f3d/3f3d_ligand.pdbqt
+    output: vina/inputs/3f3d/3f3d_config.txt
+    jobid: 23
+    reason: Missing output files: vina/inputs/3f3d/3f3d_config.txt; Input files updated by another job: vina/inputs/3f3d/3f3d_ligand.pdbqt, vina/inputs/3f3d/3f3d_protein.pdbqt
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:21:37 2026]
+Finished job 23.
+49 of 50 steps (98%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:21:37 2026]
+localrule all:
+    input: vina/inputs/1nc1/1nc1_protein_H.pdb, vina/inputs/2hb1/2hb1_protein_H.pdb, vina/inputs/3f3d/3f3d_protein_H.pdb, vina/inputs/2p15/2p15_protein_H.pdb, vina/inputs/1bcu/1bcu_protein_H.pdb, vina/inputs/1nc1/1nc1_protein.pqr, vina/inputs/2hb1/2hb1_protein.pqr, vina/inputs/3f3d/3f3d_protein.pqr, vina/inputs/2p15/2p15_protein.pqr, vina/inputs/1bcu/1bcu_protein.pqr, vina/inputs/1nc1/1nc1_protein.pdbqt, vina/inputs/2hb1/2hb1_protein.pdbqt, vina/inputs/3f3d/3f3d_protein.pdbqt, vina/inputs/2p15/2p15_protein.pdbqt, vina/inputs/1bcu/1bcu_protein.pdbqt, vina/inputs/1nc1/1nc1_ligand.pdbqt, vina/inputs/2hb1/2hb1_ligand.pdbqt, vina/inputs/3f3d/3f3d_ligand.pdbqt, vina/inputs/2p15/2p15_ligand.pdbqt, vina/inputs/1bcu/1bcu_ligand.pdbqt, vina/inputs/1nc1/1nc1_config.txt, vina/inputs/2hb1/2hb1_config.txt, vina/inputs/3f3d/3f3d_config.txt, vina/inputs/2p15/2p15_config.txt, vina/inputs/1bcu/1bcu_config.txt, rdock/inputs/1nc1/1nc1_ligand_ref.sdf, rdock/inputs/2hb1/2hb1_ligand_ref.sdf, rdock/inputs/3f3d/3f3d_ligand_ref.sdf, rdock/inputs/2p15/2p15_ligand_ref.sdf, rdock/inputs/1bcu/1bcu_ligand_ref.sdf, rdock/inputs/1nc1/1nc1_protein.prm, rdock/inputs/2hb1/2hb1_protein.prm, rdock/inputs/3f3d/3f3d_protein.prm, rdock/inputs/2p15/2p15_protein.prm, rdock/inputs/1bcu/1bcu_protein.prm, rdock/inputs/1nc1/1nc1_protein.as, rdock/inputs/2hb1/2hb1_protein.as, rdock/inputs/3f3d/3f3d_protein.as, rdock/inputs/2p15/2p15_protein.as, rdock/inputs/1bcu/1bcu_protein.as, rdock/inputs/1nc1/1nc1_ligand_fixed.sdf, rdock/inputs/2hb1/2hb1_ligand_fixed.sdf, rdock/inputs/3f3d/3f3d_ligand_fixed.sdf, rdock/inputs/2p15/2p15_ligand_fixed.sdf, rdock/inputs/1bcu/1bcu_ligand_fixed.sdf, gnina/1nc1/1nc1_protein_H.pdb, gnina/2hb1/2hb1_protein_H.pdb, gnina/3f3d/3f3d_protein_H.pdb, gnina/2p15/2p15_protein_H.pdb, gnina/1bcu/1bcu_protein_H.pdb, gnina/1nc1/1nc1_ligand_fixed.sdf, gnina/2hb1/2hb1_ligand_fixed.sdf, gnina/3f3d/3f3d_ligand_fixed.sdf, gnina/2p15/2p15_ligand_fixed.sdf, gnina/1bcu/1bcu_ligand_fixed.sdf, gnina/1nc1/1nc1_config.txt, gnina/2hb1/2hb1_config.txt, gnina/3f3d/3f3d_config.txt, gnina/2p15/2p15_config.txt, gnina/1bcu/1bcu_config.txt
+    jobid: 0
+    reason: Input files updated by another job: rdock/inputs/2p15/2p15_ligand_fixed.sdf, rdock/inputs/1nc1/1nc1_protein.as, vina/inputs/2p15/2p15_protein.pdbqt, gnina/2hb1/2hb1_ligand_fixed.sdf, vina/inputs/2p15/2p15_protein_H.pdb, vina/inputs/1bcu/1bcu_protein.pqr, vina/inputs/1nc1/1nc1_protein.pdbqt, rdock/inputs/2hb1/2hb1_protein.prm, vina/inputs/1bcu/1bcu_protein.pdbqt, gnina/1bcu/1bcu_ligand_fixed.sdf, gnina/3f3d/3f3d_ligand_fixed.sdf, gnina/1nc1/1nc1_config.txt, vina/inputs/3f3d/3f3d_protein.pqr, vina/inputs/2p15/2p15_ligand.pdbqt, vina/inputs/2hb1/2hb1_protein.pqr, rdock/inputs/3f3d/3f3d_ligand_ref.sdf, rdock/inputs/3f3d/3f3d_protein.prm, gnina/1bcu/1bcu_config.txt, vina/inputs/2hb1/2hb1_ligand.pdbqt, gnina/2hb1/2hb1_config.txt, gnina/3f3d/3f3d_protein_H.pdb, rdock/inputs/1bcu/1bcu_ligand_fixed.sdf, vina/inputs/3f3d/3f3d_protein.pdbqt, gnina/2p15/2p15_protein_H.pdb, gnina/2p15/2p15_ligand_fixed.sdf, gnina/2p15/2p15_config.txt, rdock/inputs/2hb1/2hb1_ligand_ref.sdf, rdock/inputs/2hb1/2hb1_ligand_fixed.sdf, vina/inputs/2hb1/2hb1_config.txt, vina/inputs/2p15/2p15_protein.pqr, vina/inputs/2hb1/2hb1_protein.pdbqt, vina/inputs/1nc1/1nc1_protein.pqr, rdock/inputs/1nc1/1nc1_ligand_ref.sdf, rdock/inputs/1nc1/1nc1_protein.prm, vina/inputs/1nc1/1nc1_protein_H.pdb, rdock/inputs/2hb1/2hb1_protein.as, rdock/inputs/1bcu/1bcu_ligand_ref.sdf, gnina/1bcu/1bcu_protein_H.pdb, vina/inputs/1bcu/1bcu_protein_H.pdb, vina/inputs/2p15/2p15_config.txt, vina/inputs/3f3d/3f3d_protein_H.pdb, vina/inputs/2hb1/2hb1_protein_H.pdb, vina/inputs/1bcu/1bcu_ligand.pdbqt, rdock/inputs/2p15/2p15_protein.prm, vina/inputs/3f3d/3f3d_ligand.pdbqt, rdock/inputs/2p15/2p15_protein.as, rdock/inputs/1bcu/1bcu_protein.as, vina/inputs/3f3d/3f3d_config.txt, gnina/1nc1/1nc1_protein_H.pdb, vina/inputs/1nc1/1nc1_config.txt, vina/inputs/1nc1/1nc1_ligand.pdbqt, gnina/1nc1/1nc1_ligand_fixed.sdf, rdock/inputs/2p15/2p15_ligand_ref.sdf, rdock/inputs/1bcu/1bcu_protein.prm, vina/inputs/1bcu/1bcu_config.txt, rdock/inputs/3f3d/3f3d_protein.as, gnina/2hb1/2hb1_protein_H.pdb, gnina/3f3d/3f3d_config.txt, rdock/inputs/1nc1/1nc1_ligand_fixed.sdf
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:21:37 2026]
+Finished job 0.
+50 of 50 steps (100%) done
+Complete log: .snakemake/log/2026-12-11T111732.243968.snakemake.log

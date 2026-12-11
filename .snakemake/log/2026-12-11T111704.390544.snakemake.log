@@ -1,0 +1,62 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+all                       1
+cavity_mapping            5
+fix_pdb                   5
+gnina_files               5
+ligand_pdbqt              5
+protein_pdbqt             5
+rebuild_sdf               5
+ref_ligand                5
+write_gnina_config        5
+write_prm                 5
+write_vina_config         5
+total                    51
+
+Select jobs to execute...
+
+[Fri Dec 11 11:17:05 2026]
+rule rebuild_sdf:
+    input: CASF_subset/3f3d/3f3d_ligand.mol2, CASF_subset/3f3d/3f3d_ligand.sdf
+    output: rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    jobid: 16
+    reason: Missing output files: rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:17:15 2026]
+Finished job 16.
+1 of 51 steps (2%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:17:15 2026]
+rule fix_pdb:
+    input: CASF_subset/3f3d/3f3d_protein.pdb
+    output: vina/inputs/3f3d/3f3d_protein_H.pdb, vina/inputs/3f3d/3f3d_protein.pqr
+    jobid: 3
+    reason: Missing output files: vina/inputs/3f3d/3f3d_protein_H.pdb, vina/inputs/3f3d/3f3d_protein.pqr
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:17:15 2026]
+Error in rule fix_pdb:
+    jobid: 3
+    input: CASF_subset/3f3d/3f3d_protein.pdb
+    output: vina/inputs/3f3d/3f3d_protein_H.pdb, vina/inputs/3f3d/3f3d_protein.pqr
+    shell:
+        
+        mkdir -p vina/inputs/3f3d/
+        pdb2pqr --pdb-output=vina/inputs/3f3d/3f3d_protein_H.pdb --pH=7.4 CASF_subset/3f3d/3f3d_protein.pdb vina/inputs/3f3d/3f3d_protein.pqr --whitespace
+        
+        (one of the commands exited with non-zero exit code; note that snakemake uses bash strict mode!)
+
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-12-11T111704.390544.snakemake.log

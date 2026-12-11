@@ -32,7 +32,7 @@ rule rdock_rmsd:
     conda:
         "docking_pipeline"
     script:
-        "scripts/calc_rmsd_v2.py"
+        "scripts/calc_rmsd.py"
 
 rule clean:
     shell:

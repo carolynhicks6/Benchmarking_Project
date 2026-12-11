@@ -5,8 +5,7 @@ rule all:
         expand("vina/outputs/{id}/{id}_vina_out.pdbqt", id=IDS),
         expand("vina/outputs/{id}/{id}_docking.log", id=IDS),
         expand("vina/outputs/{id}/{id}_vina_out.sdf", id=IDS),
-        "benchmark/vina/vina_results.csv",
-        "benchmark/vina/vina_results2.csv"
+        "benchmark/vina/vina_results.csv"
 
 #run vina using config file
 rule run_vina:

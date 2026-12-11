@@ -1,0 +1,186 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job             count
+------------  -------
+all                 1
+pdbqt_to_sdf        5
+rmsd                1
+run_vina            5
+total              12
+
+Select jobs to execute...
+
+[Fri Dec 11 11:23:34 2026]
+rule run_vina:
+    input: vina/inputs/1bcu/1bcu_config.txt
+    output: vina/outputs/1bcu/1bcu_vina_out.pdbqt, vina/outputs/1bcu/1bcu_docking.log
+    jobid: 5
+    benchmark: benchmark/vina/1bcu.tsv
+    reason: Missing output files: vina/outputs/1bcu/1bcu_vina_out.pdbqt, vina/outputs/1bcu/1bcu_docking.log
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:23:37 2026]
+Finished job 5.
+1 of 12 steps (8%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:23:37 2026]
+rule run_vina:
+    input: vina/inputs/2hb1/2hb1_config.txt
+    output: vina/outputs/2hb1/2hb1_vina_out.pdbqt, vina/outputs/2hb1/2hb1_docking.log
+    jobid: 2
+    benchmark: benchmark/vina/2hb1.tsv
+    reason: Missing output files: vina/outputs/2hb1/2hb1_vina_out.pdbqt, vina/outputs/2hb1/2hb1_docking.log
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:23:40 2026]
+Finished job 2.
+2 of 12 steps (17%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:23:40 2026]
+rule pdbqt_to_sdf:
+    input: vina/outputs/1bcu/1bcu_vina_out.pdbqt
+    output: vina/outputs/1bcu/1bcu_vina_out.sdf
+    jobid: 10
+    reason: Missing output files: vina/outputs/1bcu/1bcu_vina_out.sdf; Input files updated by another job: vina/outputs/1bcu/1bcu_vina_out.pdbqt
+    wildcards: id=1bcu
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:23:42 2026]
+Finished job 10.
+3 of 12 steps (25%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:23:42 2026]
+rule run_vina:
+    input: vina/inputs/2p15/2p15_config.txt
+    output: vina/outputs/2p15/2p15_vina_out.pdbqt, vina/outputs/2p15/2p15_docking.log
+    jobid: 4
+    benchmark: benchmark/vina/2p15.tsv
+    reason: Missing output files: vina/outputs/2p15/2p15_vina_out.pdbqt, vina/outputs/2p15/2p15_docking.log
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:06 2026]
+Finished job 4.
+4 of 12 steps (33%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:06 2026]
+rule pdbqt_to_sdf:
+    input: vina/outputs/2hb1/2hb1_vina_out.pdbqt
+    output: vina/outputs/2hb1/2hb1_vina_out.sdf
+    jobid: 7
+    reason: Missing output files: vina/outputs/2hb1/2hb1_vina_out.sdf; Input files updated by another job: vina/outputs/2hb1/2hb1_vina_out.pdbqt
+    wildcards: id=2hb1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:08 2026]
+Finished job 7.
+5 of 12 steps (42%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:08 2026]
+rule run_vina:
+    input: vina/inputs/1nc1/1nc1_config.txt
+    output: vina/outputs/1nc1/1nc1_vina_out.pdbqt, vina/outputs/1nc1/1nc1_docking.log
+    jobid: 1
+    benchmark: benchmark/vina/1nc1.tsv
+    reason: Missing output files: vina/outputs/1nc1/1nc1_docking.log, vina/outputs/1nc1/1nc1_vina_out.pdbqt
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:18 2026]
+Finished job 1.
+6 of 12 steps (50%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:18 2026]
+rule pdbqt_to_sdf:
+    input: vina/outputs/1nc1/1nc1_vina_out.pdbqt
+    output: vina/outputs/1nc1/1nc1_vina_out.sdf
+    jobid: 6
+    reason: Missing output files: vina/outputs/1nc1/1nc1_vina_out.sdf; Input files updated by another job: vina/outputs/1nc1/1nc1_vina_out.pdbqt
+    wildcards: id=1nc1
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:20 2026]
+Finished job 6.
+7 of 12 steps (58%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:20 2026]
+rule pdbqt_to_sdf:
+    input: vina/outputs/2p15/2p15_vina_out.pdbqt
+    output: vina/outputs/2p15/2p15_vina_out.sdf
+    jobid: 9
+    reason: Missing output files: vina/outputs/2p15/2p15_vina_out.sdf; Input files updated by another job: vina/outputs/2p15/2p15_vina_out.pdbqt
+    wildcards: id=2p15
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:22 2026]
+Finished job 9.
+8 of 12 steps (67%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:22 2026]
+rule run_vina:
+    input: vina/inputs/3f3d/3f3d_config.txt
+    output: vina/outputs/3f3d/3f3d_vina_out.pdbqt, vina/outputs/3f3d/3f3d_docking.log
+    jobid: 3
+    benchmark: benchmark/vina/3f3d.tsv
+    reason: Missing output files: vina/outputs/3f3d/3f3d_vina_out.pdbqt, vina/outputs/3f3d/3f3d_docking.log
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:25 2026]
+Finished job 3.
+9 of 12 steps (75%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:25 2026]
+rule pdbqt_to_sdf:
+    input: vina/outputs/3f3d/3f3d_vina_out.pdbqt
+    output: vina/outputs/3f3d/3f3d_vina_out.sdf
+    jobid: 8
+    reason: Missing output files: vina/outputs/3f3d/3f3d_vina_out.sdf; Input files updated by another job: vina/outputs/3f3d/3f3d_vina_out.pdbqt
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:27 2026]
+Finished job 8.
+10 of 12 steps (83%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:27 2026]
+rule rmsd:
+    input: CASF_subset/1nc1/1nc1_ligand.mol2, CASF_subset/2hb1/2hb1_ligand.mol2, CASF_subset/3f3d/3f3d_ligand.mol2, CASF_subset/2p15/2p15_ligand.mol2, CASF_subset/1bcu/1bcu_ligand.mol2, vina/outputs/1nc1/1nc1_vina_out.sdf, vina/outputs/2hb1/2hb1_vina_out.sdf, vina/outputs/3f3d/3f3d_vina_out.sdf, vina/outputs/2p15/2p15_vina_out.sdf, vina/outputs/1bcu/1bcu_vina_out.sdf
+    output: benchmark/vina/vina_results.csv
+    jobid: 11
+    reason: Missing output files: benchmark/vina/vina_results.csv; Input files updated by another job: vina/outputs/1nc1/1nc1_vina_out.sdf, vina/outputs/3f3d/3f3d_vina_out.sdf, vina/outputs/1bcu/1bcu_vina_out.sdf, vina/outputs/2hb1/2hb1_vina_out.sdf, vina/outputs/2p15/2p15_vina_out.sdf
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:24:35 2026]
+Finished job 11.
+11 of 12 steps (92%) done
+Select jobs to execute...
+
+[Fri Dec 11 11:24:35 2026]
+localrule all:
+    input: vina/outputs/1nc1/1nc1_vina_out.pdbqt, vina/outputs/2hb1/2hb1_vina_out.pdbqt, vina/outputs/3f3d/3f3d_vina_out.pdbqt, vina/outputs/2p15/2p15_vina_out.pdbqt, vina/outputs/1bcu/1bcu_vina_out.pdbqt, vina/outputs/1nc1/1nc1_docking.log, vina/outputs/2hb1/2hb1_docking.log, vina/outputs/3f3d/3f3d_docking.log, vina/outputs/2p15/2p15_docking.log, vina/outputs/1bcu/1bcu_docking.log, vina/outputs/1nc1/1nc1_vina_out.sdf, vina/outputs/2hb1/2hb1_vina_out.sdf, vina/outputs/3f3d/3f3d_vina_out.sdf, vina/outputs/2p15/2p15_vina_out.sdf, vina/outputs/1bcu/1bcu_vina_out.sdf, benchmark/vina/vina_results.csv
+    jobid: 0
+    reason: Input files updated by another job: vina/outputs/1nc1/1nc1_vina_out.sdf, vina/outputs/1nc1/1nc1_docking.log, vina/outputs/3f3d/3f3d_vina_out.sdf, benchmark/vina/vina_results.csv, vina/outputs/1bcu/1bcu_vina_out.pdbqt, vina/outputs/3f3d/3f3d_docking.log, vina/outputs/2hb1/2hb1_docking.log, vina/outputs/1bcu/1bcu_docking.log, vina/outputs/2p15/2p15_vina_out.sdf, vina/outputs/1bcu/1bcu_vina_out.sdf, vina/outputs/2hb1/2hb1_vina_out.sdf, vina/outputs/2p15/2p15_docking.log, vina/outputs/1nc1/1nc1_vina_out.pdbqt, vina/outputs/2p15/2p15_vina_out.pdbqt, vina/outputs/3f3d/3f3d_vina_out.pdbqt, vina/outputs/2hb1/2hb1_vina_out.pdbqt
+    resources: tmpdir=/tmp
+
+[Fri Dec 11 11:24:35 2026]
+Finished job 0.
+12 of 12 steps (100%) done
+Complete log: .snakemake/log/2026-12-11T112333.250937.snakemake.log

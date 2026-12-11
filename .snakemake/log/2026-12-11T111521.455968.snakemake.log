@@ -1,0 +1,48 @@
+Building DAG of jobs...
+Using shell: /usr/bin/bash
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+all                       1
+cavity_mapping            5
+fix_pdb                   5
+gnina_files               5
+ligand_pdbqt              5
+protein_pdbqt             5
+rebuild_sdf               5
+ref_ligand                5
+write_gnina_config        5
+write_prm                 5
+write_vina_config         5
+total                    51
+
+Select jobs to execute...
+
+[Fri Dec 11 11:15:22 2026]
+rule rebuild_sdf:
+    input: CASF_subset/3f3d/3f3d_ligand.mol2, CASF_subset/3f3d/3f3d_ligand.sdf
+    output: rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    jobid: 16
+    reason: Missing output files: rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    wildcards: id=3f3d
+    resources: tmpdir=/tmp
+
+Activating conda environment: docking_pipeline
+Activating conda environment: docking_pipeline
+[Fri Dec 11 11:15:28 2026]
+Error in rule rebuild_sdf:
+    jobid: 16
+    input: CASF_subset/3f3d/3f3d_ligand.mol2, CASF_subset/3f3d/3f3d_ligand.sdf
+    output: rdock/inputs/3f3d/3f3d_ligand_fixed.sdf
+    conda-env: docking_pipeline
+
+RuleException:
+CalledProcessError in file /home/chicks6/Benchmarking_Project/file_prep.smk, line 82:
+Command 'source /home/chicks6/miniconda3/bin/activate 'docking_pipeline'; set -euo pipefail;  python3 /home/chicks6/Benchmarking_Project/.snakemake/scripts/tmpv92m271u.clean_ligand.py' returned non-zero exit status 1.
+  File "/home/chicks6/Benchmarking_Project/file_prep.smk", line 82, in __rule_rebuild_sdf
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+Shutting down, this might take some time.
+Exiting because a job execution failed. Look above for error message
+Complete log: .snakemake/log/2026-12-11T111521.455968.snakemake.log

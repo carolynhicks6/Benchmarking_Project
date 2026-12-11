@@ -20,11 +20,10 @@ if mol is None:
     sys.exit(f"Could not sanitize ligand from {mol2} or {sdf}")
 
 #check if any hydrogens are in the file
-for atom in mol.GetAtoms():
-    #if the file doesn't have any hydrogens
-    if not any(atom.GetAtomicNum() == 1):
-        #add them to the file along with coordinates
-        mol = Chem.AddHs(mol, addCoords=True)
+#if the file doesn't have any hydrogens
+if not any(atom.GetAtomicNum() == 1 for atom in mol.GetAtoms()):
+    #add them to the file along with coordinates
+    mol = Chem.AddHs(mol, addCoords=True)
 
 #split ions and water molecules into separate object
 frags = Chem.GetMolFrags(mol, asMols=True)
