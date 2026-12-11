@@ -58,6 +58,7 @@ To run snakemake files again, the output directories must be removed. Each file 
 ```
 snakemake -s <script_name> -c 1 clean
 ```
+NOTE: Each snakemake in this repo runs off of PDB IDs listed in the subset_ids.txt file. This has the total subset used for analysis, but for initial testing and reproduction of code, I'd recommend running only on a small portion of these codes (n=5) by manually editing the file.
 
 ### Colab script: GNINA 
 The colab script developed to run GNINA on the dataset can be found here: https://colab.research.google.com/drive/1h4TUzSvdzbtBM25J6mjCzUu7nFRLLsYs?usp=sharing
@@ -74,9 +75,9 @@ snakemake -s gnina.smk -c 1 --use-conda
 The initial input is shown in CASF_subset, with each subdirectory corresponding to a pdb code. The files in each subdirectory correspond to .pdb formats for the protein and binding pocket, .mol2 for the protein, ligand, and geometry optimized ligand, and .sdf for the ligand. These files have to undergo certain fixes and format conversions specific to each tool, and the inputs for each section of analysis are outlined in the snakemake files. 
 
 ### Expected outputs
-The outputs for Autodock Vina is a .pdbqt file, GNINA is a .sdf file, and rDock is a .sd file. To look at actual scores of the docking runs, AutoDock Vina and GNINA have a separate output .log file which organizes overall affinity (Kcal/mol) and tool scoring into a table. Kcal/mol should be a negative number while the tool scoring should be close to 1. For rDock, the score is written in the .sf file after the coordinates underneath <score>. The number underneath represents the affinity in kJ/mol. 
-In addition to docked coordinate files, a benchmark/ directory will contain .tsv files for each docking run. This contains metrics such as runtime and memory useage, which will be used to compare the tools to each other.
-Lastly, an RMSD report will be generated. 
+The outputs for Autodock Vina is a .pdbqt file, GNINA is a .sdf file, and rDock is a .sd file. To look at actual scores of the docking runs, AutoDock Vina and GNINA have a separate output .log file which organizes overall affinity (Kcal/mol) and tool scoring into a table. Kcal/mol should be a negative number while the tool scoring should be close to 1. For rDock, the score is written in the .sf file after the coordinates underneath <score>. The number underneath represents the affinity in kJ/mol and should also be negative. 
+In addition to docked coordinate files, a benchmark/ directory will contain .tsv files for each docking run. This contains metrics such as runtime and memory usage, which will be used to compare the tools to each other.
+Lastly, an RMSD report will be generated in the form of a .csv file. 
  
 ### Making Figures
-Randomized PDB ID subsets were made of n=1, n=6, n=11...n=41 using shuf -n in the command line. These subsets were used to scale runtime and memory across the whole dataset. These metrics, along with RMSD calculations were compiled from the benchmark/ folder into an excel spreadsheet. Graphs for analysis were also created in excel. The original excel file can be found here: https://loyolauniversitychicago-my.sharepoint.com/:x:/g/personal/chicks6_luc_edu/IQDhFmWaQsp2S7Ik7co894JqASdoJEyHdiQJzwqOZC84wyM?e=a2dPC9 
+Randomized PDB ID subsets were made of n=1, n=6, n=11...n=41 using shuf -n 5 in the command line. These subsets were used to scale runtime and memory across the whole dataset. These metrics, along with RMSD calculations were compiled from the benchmark/ folder into an excel spreadsheet. Graphs for analysis were also created in excel and the file can be found here: https://loyolauniversitychicago-my.sharepoint.com/:x:/g/personal/chicks6_luc_edu/IQDhFmWaQsp2S7Ik7co894JqASdoJEyHdiQJzwqOZC84wyM?e=a2dPC9 
